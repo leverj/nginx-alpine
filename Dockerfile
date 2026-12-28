@@ -1,15 +1,16 @@
 # Pinned Alpine stable + exact nginx revision, not alpine:edge + whatever apk
 # resolves that day: the version that ships is the version in this diff.
-# 1.30.6 is the first stable release carrying all of nginx's 2026 fixes,
-# including CVE-2026-97205 (AIO use-after-free) and CVE-2026-97629
-# (TLS session tickets).
-# See https://nginx.org/en/security_advisories.html.
+# 1.30.9-r0 is what Alpine 3.24 ships as of 2026-12-28. Over 1.30.6-r0 it adds
+# the fixes Alpine lists under 1.30.7-r0 (CVE-2026-123007 and CVE-2026-123633
+# among them), 1.30.8-r0 and 1.30.9-r0.
+# See https://secdb.alpinelinux.org/v3.24/main.json and
+# https://nginx.org/en/security_advisories.html.
 # Alpine removes superseded revisions from the branch, so once a newer one
 # ships this build fails until both pins are bumped together; the weekly CI
 # check reports that. scripts/docker-publish.sh reads both ARGs for the tag.
 ARG ALPINE_VERSION=3.24
 FROM alpine:${ALPINE_VERSION}
-ARG NGINX_VERSION=1.30.6-r0
+ARG NGINX_VERSION=1.30.9-r0
 
 RUN apk add --no-cache ca-certificates openssl \
       nginx=${NGINX_VERSION} \

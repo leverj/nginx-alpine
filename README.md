@@ -35,9 +35,10 @@ which, whoami, xargs, yes, zcat
 ## Versions
 
 The Dockerfile pins the Alpine release and the exact nginx package revision
-(`ARG ALPINE_VERSION`, `ARG NGINX_VERSION`). Currently nginx 1.30.6-r0 on
-Alpine 3.24, the first stable nginx with all of the 2026 security fixes
-(<https://nginx.org/en/security_advisories.html>).
+(`ARG ALPINE_VERSION`, `ARG NGINX_VERSION`). Currently nginx 1.30.9-r0 on
+Alpine 3.24, the revision that branch ships as of 2026-12-28; Alpine's list of
+the fixes in each revision is at <https://secdb.alpinelinux.org/v3.24/main.json>
+(nginx's own advisories: <https://nginx.org/en/security_advisories.html>).
 
 Alpine drops superseded package revisions, so when a newer nginx lands on the
 branch the pinned build stops resolving and the weekly CircleCI check fails.
